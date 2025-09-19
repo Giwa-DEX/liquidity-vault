@@ -46,7 +46,7 @@ contract DeployScript is Script {
         }
     }
 
-    function run() public {
+    function run() public broadcast {
         address liquidityVaultTemplate = address(new LiquidityVault(IBookManager(bookManager), 100));
         liquidityVault = payable(
             address(
@@ -62,7 +62,6 @@ contract DeployScript is Script {
         operator = _deployOperator();
         minter = _deployMinter();
 
-        console.log("BookManager deployed to: ", address(bookManager));
         console.log("LiquidityVault deployed to: ", address(liquidityVault));
         console.log("Oracle deployed to: ", address(oracle));
         console.log("Strategy deployed to: ", address(strategy));

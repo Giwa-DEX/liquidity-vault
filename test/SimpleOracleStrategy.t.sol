@@ -4,7 +4,7 @@ pragma solidity ^0.8.0;
 
 import "forge-std/Test.sol";
 
-import "clober-dex/v2-core/BookManager.sol";
+import "core/BookManager.sol";
 import "solmate/test/utils/mocks/MockERC20.sol";
 import "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol";
 
@@ -18,7 +18,7 @@ contract SimpleOracleStrategyTest is Test {
     using TickLibrary for Tick;
 
     IBookManager public bookManager;
-    OpenRouter public cloberOpenRouter;
+    OpenRouter public openRouter;
     MockOracle public oracle;
     SimpleOracleStrategy public strategy;
     MockERC20 public tokenA;
@@ -34,7 +34,7 @@ contract SimpleOracleStrategyTest is Test {
     function setUp() public {
         vm.warp(1710317879);
         bookManager = new BookManager(address(this), address(0x123), "URI", "URI", "Name", "SYMBOL");
-        cloberOpenRouter = new OpenRouter(bookManager);
+        openRouter = new OpenRouter(bookManager);
 
         oracle = new MockOracle();
 
@@ -57,8 +57,8 @@ contract SimpleOracleStrategyTest is Test {
             hooks: IHooks(address(0)),
             takerPolicy: FeePolicyLibrary.encode(true, 1200)
         });
-        cloberOpenRouter.open(keyA, "");
-        cloberOpenRouter.open(keyB, "");
+        openRouter.open(keyA, "");
+        openRouter.open(keyB, "");
 
         strategy = SimpleOracleStrategy(
             address(

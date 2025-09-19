@@ -2,10 +2,10 @@
 
 pragma solidity ^0.8.0;
 
-import {IBookManager} from "clober-dex/v2-core/interfaces/IBookManager.sol";
-import {BookId} from "clober-dex/v2-core/libraries/BookId.sol";
-import {OrderId} from "clober-dex/v2-core/libraries/OrderId.sol";
-import {Currency} from "clober-dex/v2-core/libraries/Currency.sol";
+import {IBookManager} from "core/interfaces/IBookManager.sol";
+import {BookId} from "core/libraries/BookId.sol";
+import {OrderId} from "core/libraries/OrderId.sol";
+import {Currency} from "core/libraries/Currency.sol";
 
 import {IStrategy} from "./IStrategy.sol";
 

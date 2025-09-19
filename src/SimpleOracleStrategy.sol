@@ -6,11 +6,11 @@ import {IERC20Metadata} from "@openzeppelin/contracts/token/ERC20/extensions/IER
 import {Ownable, Ownable2Step} from "@openzeppelin/contracts/access/Ownable2Step.sol";
 import {SafeCast} from "@openzeppelin/contracts/utils/math/SafeCast.sol";
 import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
-import {Tick, TickLibrary} from "clober-dex/v2-core/libraries/Tick.sol";
-import {IBookManager} from "clober-dex/v2-core/interfaces/IBookManager.sol";
-import {FeePolicy, FeePolicyLibrary} from "clober-dex/v2-core/libraries/FeePolicy.sol";
-import {BookId} from "clober-dex/v2-core/libraries/BookId.sol";
-import {Currency, CurrencyLibrary} from "clober-dex/v2-core/libraries/Currency.sol";
+import {Tick, TickLibrary} from "core/libraries/Tick.sol";
+import {IBookManager} from "core/interfaces/IBookManager.sol";
+import {FeePolicy, FeePolicyLibrary} from "core/libraries/FeePolicy.sol";
+import {BookId} from "core/libraries/BookId.sol";
+import {Currency, CurrencyLibrary} from "core/libraries/Currency.sol";
 
 import {IStrategy} from "./interfaces/IStrategy.sol";
 import {IOracle} from "./interfaces/IOracle.sol";

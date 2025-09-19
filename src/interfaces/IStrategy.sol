@@ -2,8 +2,8 @@
 
 pragma solidity ^0.8.0;
 
-import {BookId} from "clober-dex/v2-core/libraries/BookId.sol";
-import {Tick} from "clober-dex/v2-core/libraries/Tick.sol";
+import {BookId} from "core/libraries/BookId.sol";
+import {Tick} from "core/libraries/Tick.sol";
 
 interface IStrategy {
     struct Order {

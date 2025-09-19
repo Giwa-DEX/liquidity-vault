@@ -9,13 +9,13 @@ import {IERC20Metadata} from "@openzeppelin/contracts/token/ERC20/extensions/IER
 import {ReentrancyGuardTransient} from "@openzeppelin/contracts/utils/ReentrancyGuardTransient.sol";
 import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
 import {UUPSUpgradeable} from "@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol";
-import {IBookManager} from "clober-dex/v2-core/interfaces/IBookManager.sol";
-import {ILocker} from "clober-dex/v2-core/interfaces/ILocker.sol";
-import {BookId, BookIdLibrary} from "clober-dex/v2-core/libraries/BookId.sol";
-import {Currency, CurrencyLibrary} from "clober-dex/v2-core/libraries/Currency.sol";
-import {OrderId, OrderIdLibrary} from "clober-dex/v2-core/libraries/OrderId.sol";
-import {Tick, TickLibrary} from "clober-dex/v2-core/libraries/Tick.sol";
-import {FeePolicy, FeePolicyLibrary} from "clober-dex/v2-core/libraries/FeePolicy.sol";
+import {IBookManager} from "core/interfaces/IBookManager.sol";
+import {ILocker} from "core/interfaces/ILocker.sol";
+import {BookId, BookIdLibrary} from "core/libraries/BookId.sol";
+import {Currency, CurrencyLibrary} from "core/libraries/Currency.sol";
+import {OrderId, OrderIdLibrary} from "core/libraries/OrderId.sol";
+import {Tick, TickLibrary} from "core/libraries/Tick.sol";
+import {FeePolicy, FeePolicyLibrary} from "core/libraries/FeePolicy.sol";
 import {FixedPointMathLib} from "solmate/utils/FixedPointMathLib.sol";
 
 import {ILiquidityVault} from "./interfaces/ILiquidityVault.sol";

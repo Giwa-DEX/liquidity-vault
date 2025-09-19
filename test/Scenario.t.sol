@@ -3,8 +3,8 @@ pragma solidity ^0.8.0;
 
 import "forge-std/Test.sol";
 
-import {IHooks} from "clober-dex/v2-core/interfaces/IHooks.sol";
-import {FeePolicyLibrary} from "clober-dex/v2-core/libraries/FeePolicy.sol";
+import {IHooks} from "core/interfaces/IHooks.sol";
+import {FeePolicyLibrary} from "core/libraries/FeePolicy.sol";
 import "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol";
 
 import "../src/Operator.sol";

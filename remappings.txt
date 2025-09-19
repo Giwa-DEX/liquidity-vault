@@ -1,5 +1,7 @@
-@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/
-ds-test/=lib/forge-std/lib/ds-test/src/
+@openzeppelin/contracts/=lib/core/lib/openzeppelin-contracts/contracts/
+core/=lib/core/src/
+ds-test/=lib/solmate/lib/ds-test/src/
+erc4626-tests/=lib/core/lib/openzeppelin-contracts/lib/erc4626-tests/
 forge-std/=lib/forge-std/src/
-clober-dex/v2-core/=lib/v2-core/src/
+openzeppelin-contracts/=lib/core/lib/openzeppelin-contracts/
 solmate/=lib/solmate/src/

@@ -1,16 +1,16 @@
-# Clober Liquidity Vault Development Guide
+# Giwa DEX Liquidity Vault Development Guide
 
-This guide explains how third-party developers can create their own Vault by implementing the `IStrategy` interface and integrating with the Clober Liquidity Vault system.
+This guide explains how third-party developers can create their own Vault by implementing the `IStrategy` interface and integrating with the Giwa DEX Liquidity Vault system.
 
 ## Overview
 
-The Clober Liquidity Vault is a sophisticated DeFi protocol that allows users to provide liquidity to trading pairs through automated market making strategies. To create a custom vault, developers must implement the `IStrategy` interface, which defines how the vault manages liquidity positions.
+The Giwa DEX Liquidity Vault is a sophisticated DeFi protocol that allows users to provide liquidity to trading pairs through automated market making strategies. To create a custom vault, developers must implement the `IStrategy` interface, which defines how the vault manages liquidity positions.
 
 ## Prerequisites
 
 - Basic understanding of Solidity and smart contract development
 - Familiarity with DeFi concepts like AMM (Automated Market Making)
-- Knowledge of the Clober DEX v2-core system
+- Knowledge of the Giwa DEX core system
 - Development environment with Foundry or Hardhat
 
 ## 1. Implementing the IStrategy Interface
@@ -137,7 +137,7 @@ Here's a complete example of a simple strategy implementation:
 pragma solidity ^0.8.0;
 
 import {IStrategy} from "./interfaces/IStrategy.sol";
-import {Tick} from "clober-dex/v2-core/libraries/Tick.sol";
+import {Tick} from "core/libraries/Tick.sol";
 
 contract SimpleStrategy is IStrategy {
     // Strategy-specific state variables

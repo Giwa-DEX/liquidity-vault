@@ -2,8 +2,8 @@
 
 pragma solidity ^0.8.0;
 
-import {Tick} from "clober-dex/v2-core/libraries/Tick.sol";
-import {IBookManager} from "clober-dex/v2-core/interfaces/IBookManager.sol";
+import {Tick} from "core/libraries/Tick.sol";
+import {IBookManager} from "core/interfaces/IBookManager.sol";
 
 import {IStrategy} from "./IStrategy.sol";
 import {IOracle} from "./IOracle.sol";

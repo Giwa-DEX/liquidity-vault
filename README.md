@@ -1,4 +1,4 @@
-# Clober-Liquidity-Vault
+# Giwa DEX Liquidity Vault
 
 ## Install
 
@@ -9,7 +9,7 @@
 ### Installing From Source
 
 ```bash
-git clone https://github.com/clober-dex/liquidity-vault && cd liquidity-vault
+git clone https://github.com/Giwa-DEX/liquidity-vault && cd liquidity-vault
 forge install
 ```
 

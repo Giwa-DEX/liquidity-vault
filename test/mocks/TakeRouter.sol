@@ -4,9 +4,9 @@ pragma solidity ^0.8.20;
 
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 
-import "clober-dex/v2-core/libraries/Currency.sol";
-import "clober-dex/v2-core/interfaces/ILocker.sol";
-import "clober-dex/v2-core/interfaces/IBookManager.sol";
+import "core/libraries/Currency.sol";
+import "core/interfaces/ILocker.sol";
+import "core/interfaces/IBookManager.sol";
 
 contract TakeRouter is ILocker {
     using CurrencyLibrary for Currency;

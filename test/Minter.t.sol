@@ -5,7 +5,7 @@ pragma solidity ^0.8.0;
 import "forge-std/Test.sol";
 
 import "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol";
-import "clober-dex/v2-core/BookManager.sol";
+import "core/BookManager.sol";
 import "solmate/test/utils/mocks/MockERC20.sol";
 
 import "../src/Minter.sol";
@@ -24,7 +24,6 @@ contract MinterTest is Test {
     IBookManager.BookKey public keyB;
     bytes32 public key;
     LiquidityVault public liquidityVault;
-    OpenRouter public cloberOpenRouter;
     MockOracle public oracle;
     TakeRouter public takeRouter;
     MockSwap public mockSwap;
@@ -34,7 +33,6 @@ contract MinterTest is Test {
 
     function setUp() public {
         bookManager = new BookManager(address(this), address(0x123), "URI", "URI", "Name", "SYMBOL");
-        cloberOpenRouter = new OpenRouter(bookManager);
 
         oracle = new MockOracle();
 

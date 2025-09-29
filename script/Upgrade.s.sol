@@ -4,17 +4,10 @@ pragma solidity ^0.8.13;
 import {BaseScript} from "./BaseScript.sol";
 import {console} from "forge-std/console.sol";
 import {stdJson} from "forge-std/StdJson.sol";
-import {ERC1967Proxy} from "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol";
 import {IBookManager} from "core/interfaces/IBookManager.sol";
-
-import {LiquidityVault} from "../src/LiquidityVault.sol";
 import {ILiquidityVault} from "../src/interfaces/ILiquidityVault.sol";
 import {IOracle} from "../src/interfaces/IOracle.sol";
-import {IDatastreamOracle} from "../src/interfaces/IDatastreamOracle.sol";
-import {ChainlinkOracle} from "../src/oracle/ChainlinkOracle.sol";
 import {SimpleOracleStrategy} from "../src/SimpleOracleStrategy.sol";
-import {Operator} from "../src/Operator.sol";
-import {Minter} from "../src/Minter.sol";
 
 contract UpgradeScript is BaseScript {
     struct DeploymentAddresses {

@@ -2,11 +2,9 @@
 
 pragma solidity ^0.8.20;
 
-import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
-
-import "core/libraries/Currency.sol";
-import "core/interfaces/ILocker.sol";
-import "core/interfaces/IBookManager.sol";
+import {Currency, CurrencyLibrary} from "core/libraries/Currency.sol";
+import {ILocker} from "core/interfaces/ILocker.sol";
+import {IBookManager} from "core/interfaces/IBookManager.sol";
 
 contract OpenRouter is ILocker {
     using CurrencyLibrary for Currency;

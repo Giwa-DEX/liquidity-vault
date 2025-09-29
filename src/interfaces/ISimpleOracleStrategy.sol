@@ -7,7 +7,6 @@ import {IBookManager} from "core/interfaces/IBookManager.sol";
 
 import {IStrategy} from "./IStrategy.sol";
 import {IOracle} from "./IOracle.sol";
-import "./ILiquidityVault.sol";
 
 interface ISimpleOracleStrategy is IStrategy {
     error InvalidPrice();

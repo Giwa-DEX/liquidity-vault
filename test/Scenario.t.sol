@@ -1,16 +1,30 @@
 // SPDX-License-Identifier: UNLICENSED
 pragma solidity ^0.8.0;
 
-import "forge-std/Test.sol";
+import {Test} from "forge-std/Test.sol";
 
+import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+import {ERC1967Proxy} from "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol";
+import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {IHooks} from "core/interfaces/IHooks.sol";
+import {IBookManager} from "core/interfaces/IBookManager.sol";
 import {FeePolicyLibrary} from "core/libraries/FeePolicy.sol";
-import "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol";
+import {BookId, BookIdLibrary} from "core/libraries/BookId.sol";
+import {Tick, TickLibrary} from "core/libraries/Tick.sol";
+import {Currency, CurrencyLibrary} from "core/libraries/Currency.sol";
 
-import "../src/Operator.sol";
-import "../src/Minter.sol";
-import "../src/SimpleOracleStrategy.sol";
-import "./interface/IController.sol";
+import {IDatastreamOracle} from "../src/interfaces/IDatastreamOracle.sol";
+import {ISimpleOracleStrategy} from "../src/interfaces/ISimpleOracleStrategy.sol";
+import {IController} from "./interface/IController.sol";
+import {IOracle} from "../src/interfaces/IOracle.sol";
+import {ILiquidityVault} from "../src/interfaces/ILiquidityVault.sol";
+import {IMinter} from "../src/interfaces/IMinter.sol";
+import {ERC20PermitParams} from "../src/libraries/PermitParams.sol";
+import {ERC6909Supply} from "../src/libraries/ERC6909Supply.sol";
+import {LiquidityVault} from "../src/LiquidityVault.sol";
+import {Operator} from "../src/Operator.sol";
+import {Minter} from "../src/Minter.sol";
+import {SimpleOracleStrategy} from "../src/SimpleOracleStrategy.sol";
 
 contract ScenarioTest is Test {
     using BookIdLibrary for IBookManager.BookKey;

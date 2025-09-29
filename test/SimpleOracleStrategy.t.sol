@@ -2,16 +2,24 @@
 
 pragma solidity ^0.8.0;
 
-import "forge-std/Test.sol";
+import {Test} from "forge-std/Test.sol";
 
-import "core/BookManager.sol";
-import "solmate/test/utils/mocks/MockERC20.sol";
-import "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol";
+import {BookManager} from "core/BookManager.sol";
+import {FeePolicyLibrary} from "core/libraries/FeePolicy.sol";
+import {Currency} from "core/libraries/Currency.sol";
+import {IHooks} from "core/interfaces/IHooks.sol";
+import {BookId, BookIdLibrary} from "core/libraries/BookId.sol";
+import {Tick, TickLibrary} from "core/libraries/Tick.sol";
+import {IBookManager} from "core/interfaces/IBookManager.sol";
+import {MockERC20} from "solmate/test/utils/mocks/MockERC20.sol";
+import {ERC1967Proxy} from "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol";
 
-import "../src/SimpleOracleStrategy.sol";
-import "../src/interfaces/ILiquidityVault.sol";
-import "./mocks/MockOracle.sol";
-import "./mocks/OpenRouter.sol";
+import {ISimpleOracleStrategy} from "../src/interfaces/ISimpleOracleStrategy.sol";
+import {IStrategy} from "../src/interfaces/IStrategy.sol";
+import {ILiquidityVault} from "../src/interfaces/ILiquidityVault.sol";
+import {SimpleOracleStrategy} from "../src/SimpleOracleStrategy.sol";
+import {MockOracle} from "./mocks/MockOracle.sol";
+import {OpenRouter} from "./mocks/OpenRouter.sol";
 
 contract SimpleOracleStrategyTest is Test {
     using BookIdLibrary for IBookManager.BookKey;

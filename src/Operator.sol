@@ -2,17 +2,19 @@
 
 pragma solidity ^0.8.0;
 
-import "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol";
+import {IERC20, SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {Ownable, Ownable2Step} from "@openzeppelin/contracts/access/Ownable2Step.sol";
 import {UUPSUpgradeable} from "@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol";
 import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
 import {Currency, CurrencyLibrary} from "core/libraries/Currency.sol";
+import {Tick} from "core/libraries/Tick.sol";
 
-import "./interfaces/ISimpleOracleStrategy.sol";
-import "./interfaces/ILiquidityVault.sol";
+import {ISimpleOracleStrategy} from "./interfaces/ISimpleOracleStrategy.sol";
+import {ILiquidityVault} from "./interfaces/ILiquidityVault.sol";
 import {IDatastreamOracle} from "./interfaces/IDatastreamOracle.sol";
 
 contract Operator is UUPSUpgradeable, Initializable, Ownable2Step {
+    using SafeERC20 for IERC20;
     using CurrencyLibrary for Currency;
 
     event SetOperator(address indexed operator, bool status);
@@ -61,7 +63,7 @@ contract Operator is UUPSUpgradeable, Initializable, Ownable2Step {
 
     function requestOraclePublic() external {
         address feeToken = datastreamOracle.feeToken();
-        IERC20(feeToken).transferFrom(msg.sender, address(this), requestFeeAmount);
+        IERC20(feeToken).safeTransferFrom(msg.sender, address(this), requestFeeAmount);
         datastreamOracle.request(type(uint256).max);
     }
 

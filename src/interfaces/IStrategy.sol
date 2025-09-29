@@ -2,7 +2,6 @@
 
 pragma solidity ^0.8.0;
 
-import {BookId} from "core/libraries/BookId.sol";
 import {Tick} from "core/libraries/Tick.sol";
 
 interface IStrategy {

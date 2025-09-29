@@ -2,7 +2,14 @@
 
 pragma solidity ^0.8.0;
 
-import "./interfaces/IMinter.sol";
+import {Currency, CurrencyLibrary} from "core/libraries/Currency.sol";
+import {IBookManager} from "core/interfaces/IBookManager.sol";
+import {BookId} from "core/libraries/BookId.sol";
+import {IERC20, SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+
+import {PermitParamsLibrary, ERC20PermitParams} from "./libraries/PermitParams.sol";
+import {LiquidityVault} from "./LiquidityVault.sol";
+import {IMinter} from "./interfaces/IMinter.sol";
 
 contract Minter is IMinter {
     using CurrencyLibrary for Currency;

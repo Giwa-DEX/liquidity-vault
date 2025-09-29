@@ -8,11 +8,10 @@ import {Ownable, Ownable2Step} from "@openzeppelin/contracts/access/Ownable2Step
 import {UUPSUpgradeable} from "@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol";
 import {Strings} from "@openzeppelin/contracts/utils/Strings.sol";
 
-import "../external/chainlink/ILogAutomation.sol";
+import {ILogAutomation, Log} from "../external/chainlink/ILogAutomation.sol";
 import {Common} from "../external/chainlink/Common.sol";
 import {IFeeManager} from "../external/chainlink/IFeeManager.sol";
 import {IRewardManager} from "../external/chainlink/IRewardManager.sol";
-import {IVerifierFeeManager} from "../external/chainlink/IVerifierFeeManager.sol";
 import {IVerifierProxy} from "../external/chainlink/IVerifierProxy.sol";
 import {StreamsLookupCompatibleInterface} from "../external/chainlink/StreamsLookupCompatibleInterface.sol";
 import {IDatastreamOracle} from "../interfaces/IDatastreamOracle.sol";

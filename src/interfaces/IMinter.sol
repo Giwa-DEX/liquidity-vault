@@ -2,8 +2,11 @@
 
 pragma solidity ^0.8.0;
 
-import "../libraries/PermitParams.sol";
-import "../LiquidityVault.sol";
+import {Currency} from "core/libraries/Currency.sol";
+import {IBookManager} from "core/interfaces/IBookManager.sol";
+
+import {ERC20PermitParams} from "../libraries/PermitParams.sol";
+import {LiquidityVault} from "../LiquidityVault.sol";
 
 interface IMinter {
     error RouterSwapFailed(bytes message);

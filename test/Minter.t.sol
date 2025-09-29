@@ -2,18 +2,25 @@
 
 pragma solidity ^0.8.0;
 
-import "forge-std/Test.sol";
+import {Test} from "forge-std/Test.sol";
 
-import "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol";
-import "core/BookManager.sol";
-import "solmate/test/utils/mocks/MockERC20.sol";
+import {ERC1967Proxy} from "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol";
+import {IBookManager} from "core/interfaces/IBookManager.sol";
+import {BookManager} from "core/BookManager.sol";
+import {MockERC20} from "solmate/test/utils/mocks/MockERC20.sol";
+import {FeePolicyLibrary} from "core/libraries/FeePolicy.sol";
+import {Currency} from "core/libraries/Currency.sol";
+import {IHooks} from "core/interfaces/IHooks.sol";
 
-import "../src/Minter.sol";
-import "./mocks/TakeRouter.sol";
-import "../src/SimpleOracleStrategy.sol";
-import "./mocks/OpenRouter.sol";
-import "./mocks/MockOracle.sol";
-import "../src/mocks/MockSwap.sol";
+import {ISimpleOracleStrategy} from "../src/interfaces/ISimpleOracleStrategy.sol";
+import {Minter} from "../src/Minter.sol";
+import {LiquidityVault} from "../src/LiquidityVault.sol";
+import {IMinter} from "../src/interfaces/IMinter.sol";
+import {ERC20PermitParams} from "../src/libraries/PermitParams.sol";
+import {TakeRouter} from "./mocks/TakeRouter.sol";
+import {SimpleOracleStrategy} from "../src/SimpleOracleStrategy.sol";
+import {MockOracle} from "./mocks/MockOracle.sol";
+import {MockSwap} from "../src/mocks/MockSwap.sol";
 
 contract MinterTest is Test {
     IBookManager public bookManager;

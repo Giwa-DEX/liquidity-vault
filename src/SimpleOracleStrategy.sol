@@ -12,7 +12,6 @@ import {FeePolicy, FeePolicyLibrary} from "core/libraries/FeePolicy.sol";
 import {BookId} from "core/libraries/BookId.sol";
 import {Currency, CurrencyLibrary} from "core/libraries/Currency.sol";
 
-import {IStrategy} from "./interfaces/IStrategy.sol";
 import {IOracle} from "./interfaces/IOracle.sol";
 import {ISimpleOracleStrategy} from "./interfaces/ISimpleOracleStrategy.sol";
 import {ILiquidityVault} from "./interfaces/ILiquidityVault.sol";

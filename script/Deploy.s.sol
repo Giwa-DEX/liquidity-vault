@@ -67,6 +67,8 @@ contract DeployScript is Script {
         console.log("Strategy deployed to: ", address(strategy));
         console.log("Operator deployed to: ", address(operator));
         console.log("Minter deployed to: ", address(minter));
+
+        SimpleOracleStrategy(strategy).setOperator(operator, true);
     }
 
     function _deployOracle() internal returns (address) {
